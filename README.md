@@ -32,6 +32,8 @@ The repository includes `render.yaml` for a free Render web service. Push this
 repository to GitHub, then create a Render Blueprint from the repository and
 approve the `cybercrime-ids` service.
 
+Live demo: https://cybercrime-ids-3xou.onrender.com
+
 The Render service uses:
 
 - Build command: `pip install -r requirements-deploy.txt`
