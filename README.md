@@ -26,6 +26,18 @@ TensorFlow is intentionally not installed during the initial lightweight setup.
 
 Open `http://127.0.0.1:5000`.
 
+## Deploy to Render
+
+The repository includes `render.yaml` for a free Render web service. Push this
+repository to GitHub, then create a Render Blueprint from the repository and
+approve the `cybercrime-ids` service.
+
+The Render service uses:
+
+- Build command: `pip install -r requirements-deploy.txt`
+- Start command: `gunicorn app:app`
+- Free web-service plan
+
 The citizen UI includes:
 
 - Dark landing page with the report's six feature cards
