@@ -5,4 +5,3 @@ services:
     plan: free
     buildCommand: pip install -r requirements-deploy.txt
     startCommand: gunicorn app:app
-    autoDeploy: true
