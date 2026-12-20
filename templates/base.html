@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cybercrime IDS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">CI</span>
+        <span>
+          <strong>Cybercrime IDS</strong>
+          <small>Network detection console</small>
+        </span>
+      </a>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a href="{{ url_for('index') }}" class="{% if request.path == '/' %}active{% endif %}">
+          <span>⌂</span> Dashboard
+        </a>
+        <a href="{{ url_for('history') }}" class="{% if request.path == '/history' %}active{% endif %}">
+          <span>◷</span> Prediction history
+        </a>
+        <a href="{{ url_for('models') }}" class="{% if request.path == '/models' %}active{% endif %}">
+          <span>◎</span> Model comparison
+        </a>
+        <a href="{{ url_for('report') }}" class="{% if request.path == '/report' %}active{% endif %}">
+          <span>□</span> Crime report
+        </a>
+      </nav>
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Demo mode</strong>
+          <small>Training model pending</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI-BASED CYBERCRIME DETECTION</p>
+          <h1>{% block heading %}Detection dashboard{% endblock %}</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pill-warning">UI demo</span>
+          <a class="button button-secondary" href="{{ url_for('health') }}">Health check</a>
+        </div>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

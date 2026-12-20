@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Model comparison | Cybercrime IDS{% endblock %}
+{% block heading %}Model comparison{% endblock %}
+{% block content %}
+<section class="notice">
+  <strong>Metrics not available yet</strong>
+  <span>All nine models remain pending until the dataset is verified and training results are produced.</span>
+</section>
+<section class="card">
+  <div class="card-header">
+    <div>
+      <p class="eyebrow">EVALUATION PLAN</p>
+      <h2>Classical and deep comparison</h2>
+    </div>
+    <span class="pill">9 models</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Macro F1</th><th>Latency</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for model in models %}
+        <tr>
+          <td><strong>{{ model.model }}</strong></td>
+          <td>{{ model.macro_f1 }}</td>
+          <td>{{ model.latency }}</td>
+          <td><span class="pill pill-warning">{{ model.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

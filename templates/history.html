@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Prediction history | Cybercrime IDS{% endblock %}
+{% block heading %}Prediction history{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <p class="eyebrow">LOCAL SESSION</p>
+      <h2>Recent detections</h2>
+    </div>
+    <span class="pill pill-neutral">{{ history|length }} records</span>
+  </div>
+  {% if history %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Predicted class</th><th>Confidence</th><th>Model</th></tr>
+      </thead>
+      <tbody>
+        {% for item in history %}
+        <tr>
+          <td>{{ item.created_at }}</td>
+          <td><span class="label-chip">{{ item.predicted_label }}</span></td>
+          <td>{{ "%.1f"|format(item.confidence * 100) }}%</td>
+          <td>{{ item.model_name }} <small>{{ item.model_version }}</small></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-state">No predictions have been recorded in this session.</p>
+  {% endif %}
+</section>
+{% endblock %}

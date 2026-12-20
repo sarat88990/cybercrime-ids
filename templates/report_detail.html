@@ -1,0 +1,63 @@
+{% extends "citizen_base.html" %}
+{% block title %}{{ title }} | Citizen Crime Reporter{% endblock %}
+{% block body_class %}detail-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}">
+    <span class="shield-icon"><svg viewBox="0 0 24 24"><path d="M12 2 5 5v5c0 4.7 2.9 8.9 7 10.5 4.1-1.6 7-5.8 7-10.5V5l-7-3Zm0 3.1 4 1.7v3.2c0 3.2-1.8 6-4 7.3-2.2-1.3-4-4.1-4-7.3V6.8l4-1.7Z"/><path d="m8.8 11.7 2.1 2.1 4.5-4.5 1.3 1.3-5.8 5.8-3.4-3.4 1.3-1.3Z"/></svg></span>
+    <span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span>
+  </a>
+  <a class="logout-button" href="{{ url_for('index') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell detail-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Reports</a>
+  <article class="detail-card">
+    <div class="detail-heading">
+      <div>
+        <p class="section-kicker">REPORT DETAIL</p>
+        <h1>{{ title }}</h1>
+        <div class="detail-tags">
+          <span class="tag tag-pending" id="report-status">Pending</span>
+          <span class="tag tag-severity">{{ severity }}</span>
+          <span class="tag tag-category">{{ category }}</span>
+        </div>
+      </div>
+      <div class="detail-tools">
+        <button type="button" aria-label="Share report">↗</button>
+        <button type="button" aria-label="Delete report">⌫</button>
+      </div>
+    </div>
+
+    <div class="detail-meta">
+      <span>◷ October 17, 2025 · 5:00 PM</span>
+      <span>⌖ {{ location }}</span>
+    </div>
+
+    <section class="detail-section">
+      <h2>Description</h2>
+      <p>{{ description }}</p>
+    </section>
+
+    <section class="analysis-panel">
+      <h2>✦ AI Analysis</h2>
+      <div class="analysis-row">
+        <span>Classification</span><strong>{{ category }}</strong>
+      </div>
+      <div class="analysis-row">
+        <span>Severity</span><strong>{{ severity }}</strong>
+      </div>
+      <p>AI analysis identifies this incident as a <strong>{{ category|lower }}</strong> report requiring analyst review. The information is summarized from the submitted description.</p>
+    </section>
+
+    <section class="status-panel">
+      <label for="status-select">Update Status</label>
+      <select id="status-select">
+        <option selected>Pending</option>
+        <option>Under Review</option>
+        <option>Resolved</option>
+      </select>
+      <button class="alert-button" id="create-alert" type="button">⚠ Create Alert</button>
+    </section>
+  </article>
+</main>
+{% endblock %}

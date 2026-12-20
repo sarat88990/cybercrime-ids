@@ -1,0 +1,22 @@
+{% extends "citizen_base.html" %}
+{% block title %}Sign In | Citizen Crime Reporter{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<main class="auth-shell">
+  <section class="auth-card">
+    <a class="auth-brand" href="{{ url_for('index') }}" aria-label="Citizen Crime Reporter home">
+      <span class="shield-icon"><svg viewBox="0 0 24 24"><path d="M12 2 5 5v5c0 4.7 2.9 8.9 7 10.5 4.1-1.6 7-5.8 7-10.5V5l-7-3Zm0 3.1 4 1.7v3.2c0 3.2-1.8 6-4 7.3-2.2-1.3-4-4.1-4-7.3V6.8l4-1.7Z"/><path d="m8.8 11.7 2.1 2.1 4.5-4.5 1.3 1.3-5.8 5.8-3.4-3.4 1.3-1.3Z"/></svg></span>
+    </a>
+    <h1>Welcome Back</h1>
+    <p>Sign in to Citizen Crime Reporter</p>
+    <form method="post" action="{{ url_for('login_submit') }}">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter your password" required>
+      <button class="primary-button" type="submit">Sign In</button>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="{{ url_for('signup') }}">Create one</a></p>
+  </section>
+</main>
+{% endblock %}

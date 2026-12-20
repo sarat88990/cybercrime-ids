@@ -1,0 +1,1 @@
+"""Cybercrime IDS application modules."""

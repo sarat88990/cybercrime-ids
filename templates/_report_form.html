@@ -1,0 +1,54 @@
+<section class="report-card">
+  <div class="report-card-header">
+    <div>
+      <p class="section-kicker">NEW INCIDENT</p>
+      <h2>New Crime Report</h2>
+    </div>
+    <span class="secure-label">Secure submission</span>
+  </div>
+  <form method="post" action="{{ url_for('report_submit') }}">
+    <label for="title">Report Title</label>
+    <input id="title" name="title" type="text" placeholder="Enter a short title" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5" placeholder="Describe the incident..." required></textarea>
+
+    <button class="ai-button" id="ai-classify" type="button">✦ AI Summarize &amp; Classify</button>
+    <div class="ai-summary" id="ai-summary" hidden>
+      <strong>AI analysis ready</strong>
+      <span id="ai-summary-text"></span>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option>Cybercrime</option>
+          <option>Financial fraud</option>
+          <option>Harassment</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="severity">Severity</label>
+        <select id="severity" name="severity">
+          <option>Low</option>
+          <option selected>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="location">Location</label>
+    <input id="location" name="location" type="text" placeholder="Enter location or click the map">
+    <div class="map-panel" id="location-map" role="button" tabindex="0" aria-label="Choose location on map">
+      <span class="map-road road-one"></span>
+      <span class="map-road road-two"></span>
+      <span class="map-road road-three"></span>
+      <span class="map-pin">●</span>
+      <span class="map-label">Click to select location</span>
+    </div>
+
+    <button class="primary-button submit-report" type="submit">Submit Crime Report</button>
+  </form>
+</section>

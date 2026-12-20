@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Detection dashboard | Cybercrime IDS{% endblock %}
+{% block heading %}Network intrusion dashboard{% endblock %}
+{% block content %}
+<section class="notice">
+  <strong>Demo interface</strong>
+  <span>Predictions are representative UI data. The trained detection model will replace this engine after dataset training.</span>
+</section>
+
+<div class="dashboard-grid">
+  <section class="card control-card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">TELEMETRY INPUT</p>
+        <h2>Run a detection sample</h2>
+      </div>
+      <span class="pill">34 features</span>
+    </div>
+
+    <label for="sample-select">Replay sample</label>
+    <select id="sample-select">
+      {% for key, name in samples.items() %}
+      <option value="{{ key }}">{{ name }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="sample-preview">
+      <span>Selected class</span>
+      <strong id="sample-name">Normal</strong>
+      <small>Representative telemetry window from the report's 8-class contract.</small>
+    </div>
+
+    <button class="button button-primary" id="predict-button" type="button">
+      Analyze selected sample
+    </button>
+
+    <div class="divider"><span>or upload CSV</span></div>
+
+    <form id="csv-form" enctype="multipart/form-data">
+      <label for="csv-file">Telemetry CSV</label>
+      <input id="csv-file" name="file" type="file" accept=".csv,text/csv">
+      <small>All 34 feature columns required. Maximum 2 MB.</small>
+      <button class="button button-secondary" type="submit">Score CSV</button>
+    </form>
+  </section>
+
+  <section class="card result-card">
+    <div class="card-header">
+      <div>
+        <p class="eyebrow">LATEST RESULT</p>
+        <h2 id="result-title">Awaiting analysis</h2>
+      </div>
+      <span class="pill pill-neutral" id="result-status">Ready</span>
+    </div>
+
+    <div class="result-hero" id="result-hero">
+      <div class="result-icon">?</div>
+      <div>
+        <span>Predicted traffic class</span>
+        <strong id="predicted-label">Select a sample</strong>
+      </div>
+      <div class="confidence">
+        <span>Confidence</span>
+        <strong id="confidence">—</strong>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h3>Class probabilities</h3>
+      <small>All 8 labels</small>
+    </div>
+    <div class="probability-list" id="probability-list"></div>
+
+    <div class="section-heading">
+      <h3>Indicative counters</h3>
+      <small>UI explanation only</small>
+    </div>
+    <div class="feature-list" id="feature-list">
+      <p class="empty-state">Run a sample to see representative contributing counters.</p>
+    </div>
+  </section>
+</div>
+
+<section class="card csv-result-card" id="csv-result" hidden>
+  <div class="card-header">
+    <div>
+      <p class="eyebrow">CSV SCORE</p>
+      <h2>Upload results</h2>
+    </div>
+  </div>
+  <div id="csv-summary"></div>
+</section>
+
+<section class="card recent-card">
+  <div class="card-header">
+    <div>
+      <p class="eyebrow">RECENT ACTIVITY</p>
+      <h2>Latest predictions</h2>
+    </div>
+    <a class="text-link" href="{{ url_for('history') }}">View full history →</a>
+  </div>
+  <div id="recent-history" class="history-preview">
+    <p class="empty-state">No predictions yet.</p>
+  </div>
+</section>
+
+<script id="sample-data" type="application/json">{{ sample_data | tojson }}</script>
+{% endblock %}
