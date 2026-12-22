@@ -1,0 +1,28 @@
+{% extends "citizen_base.html" %}
+{% block title %}New Tip | Citizen Crime Reporter{% endblock %}
+{% block body_class %}report-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}">
+    <span class="shield-icon"><svg viewBox="0 0 24 24"><path d="M12 2 5 5v5c0 4.7 2.9 8.9 7 10.5 4.1-1.6 7-5.8 7-10.5V5l-7-3Z"/></svg></span>
+    <span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span>
+  </a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell report-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+  <section class="report-card">
+    <div class="report-card-header"><div><p class="section-kicker">ANONYMOUS INFORMATION</p><h2>New Tip</h2></div></div>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('tip_submit') }}">
+      <label for="tip-title">Tip Title</label>
+      <input id="tip-title" name="title" type="text" required>
+      <label for="tip-details">Details</label>
+      <textarea id="tip-details" name="details" rows="6" required></textarea>
+      <label for="tip-location">Location (optional)</label>
+      <input id="tip-location" name="location" type="text">
+      <button class="primary-button submit-report" type="submit">Submit Anonymous Tip</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

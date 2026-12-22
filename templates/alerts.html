@@ -1,0 +1,27 @@
+{% extends "citizen_base.html" %}
+{% block title %}Alerts | Citizen Crime Reporter{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}"><span class="shield-icon">◆</span><span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span></a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+  <section class="page-panel">
+    <p class="section-kicker">SAFETY NOTIFICATIONS</p><h1>Alerts</h1>
+    {% if alerts or tips %}
+      <div class="record-list">
+        {% for alert in alerts %}
+          <article><span class="tag tag-severity">{{ alert.severity }}</span><h2>{{ alert.title }}</h2><p>{{ alert.message }}</p><small>{{ alert.created_at }}</small></article>
+        {% endfor %}
+        {% for tip in tips %}
+          <article><span class="tag tag-pending">Anonymous tip</span><h2>{{ tip.title }}</h2><p>{{ tip.details }}</p><small>{{ tip.created_at }}</small></article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><h2>No alerts yet</h2><p>Create an alert from a report detail page.</p></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

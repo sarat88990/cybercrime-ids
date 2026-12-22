@@ -63,7 +63,7 @@ The network demo mode is visible in the UI and health response. Replace
 ## Keep Ollama active
 
 The UI demo does not need Ollama. These commands are for using the local
-`qwen2.5-coder:1.5b` model with Continue or another local tool.
+`qwen3.5:4b` model with Continue or another local tool.
 
 Start a separate terminal and refresh the model every hour:
 
@@ -81,10 +81,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\scripts\ensure-ollama.ps1
 To run a command only after Ollama is ready:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\scripts\run-with-ollama.ps1" -Command "gh" -Arguments @("copilot","suggest")
+powershell -NoProfile -ExecutionPolicy Bypass -File ".\scripts\run-with-ollama.ps1" -Command "gh" -Arguments "copilot,suggest"
 ```
 
 If Ollama is not running, the scripts start
 `$env:LOCALAPPDATA\Programs\Ollama\ollama.exe serve` in the background. The
 model request uses `keep_alive: -1`, which keeps the model loaded until Ollama
 is stopped or the computer is restarted.
+
+## Citizen Crime Reporter authentication
+
+The reporter routes are protected by a Flask session. User credentials and
+reporter data are stored in `instance/cybercrime.db`; passwords are saved as
+Werkzeug password hashes, not plain text.
+
+The test account is stored in the SQLite database rather than in application
+source code. The database is initialized automatically when the application
+starts.

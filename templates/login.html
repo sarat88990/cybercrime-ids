@@ -10,8 +10,9 @@
     <h1>Welcome Back</h1>
     <p>Sign in to Citizen Crime Reporter</p>
     <form method="post" action="{{ url_for('login_submit') }}">
-      <label for="email">Email Address</label>
-      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="Enter your username" required>
       <label for="password">Password</label>
       <input id="password" name="password" type="password" placeholder="Enter your password" required>
       <button class="primary-button" type="submit">Sign In</button>

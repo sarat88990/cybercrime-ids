@@ -25,37 +25,10 @@
     <a class="primary-button hero-button" href="{{ url_for('signup') }}">Get Started Now</a>
   </section>
 
-  <section class="feature-grid" aria-label="Citizen Crime Reporter features">
-    <a class="feature-card" href="{{ url_for('report') }}">
-      <span class="feature-icon icon-red">▣</span>
-      <strong>Report Crimes</strong>
-      <small>Submit detailed incident reports with evidence and location.</small>
-    </a>
-    <a class="feature-card" href="{{ url_for('report') }}">
-      <span class="feature-icon icon-green">✦</span>
-      <strong>New Tip</strong>
-      <small>Share anonymous tips securely with authorities.</small>
-    </a>
-    <a class="feature-card" href="{{ url_for('dashboard') }}">
-      <span class="feature-icon icon-blue">▤</span>
-      <strong>My Reports</strong>
-      <small>Track the status and updates of your submissions.</small>
-    </a>
-    <a class="feature-card" href="{{ url_for('dashboard') }}">
-      <span class="feature-icon icon-orange">⚠</span>
-      <strong>Alerts</strong>
-      <small>Receive important safety alerts and notifications.</small>
-    </a>
-    <a class="feature-card" href="{{ url_for('dashboard') }}">
-      <span class="feature-icon icon-purple">▥</span>
-      <strong>Analytics</strong>
-      <small>Explore crime trends and community safety insights.</small>
-    </a>
-    <a class="feature-card" href="{{ url_for('dashboard') }}">
-      <span class="feature-icon icon-slate">⚙</span>
-      <strong>Settings</strong>
-      <small>Manage your profile and notification preferences.</small>
-    </a>
+  <section class="login-prompt">
+    <h2>Sign in to access community tools</h2>
+    <p>Crime reports, tips, alerts, analytics, and settings are available after authentication.</p>
+    <a class="primary-button" href="{{ url_for('login') }}">Sign In</a>
   </section>
 </main>
 {% endblock %}

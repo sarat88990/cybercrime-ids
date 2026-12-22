@@ -7,7 +7,7 @@
     <span class="shield-icon"><svg viewBox="0 0 24 24"><path d="M12 2 5 5v5c0 4.7 2.9 8.9 7 10.5 4.1-1.6 7-5.8 7-10.5V5l-7-3Zm0 3.1 4 1.7v3.2c0 3.2-1.8 6-4 7.3-2.2-1.3-4-4.1-4-7.3V6.8l4-1.7Z"/><path d="m8.8 11.7 2.1 2.1 4.5-4.5 1.3 1.3-5.8 5.8-3.4-3.4 1.3-1.3Z"/></svg></span>
     <span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span>
   </a>
-  <a class="logout-button" href="{{ url_for('index') }}">↪ Logout</a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
 </header>
 <main class="dashboard-shell detail-shell">
   <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Reports</a>
@@ -17,7 +17,7 @@
         <p class="section-kicker">REPORT DETAIL</p>
         <h1>{{ title }}</h1>
         <div class="detail-tags">
-          <span class="tag tag-pending" id="report-status">Pending</span>
+          <span class="tag tag-pending" id="report-status">{{ report.status }}</span>
           <span class="tag tag-severity">{{ severity }}</span>
           <span class="tag tag-category">{{ category }}</span>
         </div>
@@ -50,13 +50,18 @@
     </section>
 
     <section class="status-panel">
-      <label for="status-select">Update Status</label>
-      <select id="status-select">
-        <option selected>Pending</option>
-        <option>Under Review</option>
-        <option>Resolved</option>
-      </select>
-      <button class="alert-button" id="create-alert" type="button">⚠ Create Alert</button>
+      <form method="post" action="{{ url_for('update_report_status', report_id=report.id) }}">
+        <label for="status-select">Update Status</label>
+        <select id="status-select" name="status">
+          <option {% if report.status == 'Pending' %}selected{% endif %}>Pending</option>
+          <option {% if report.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+          <option {% if report.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+        </select>
+        <button class="primary-button" type="submit">Save Status</button>
+      </form>
+      <form method="post" action="{{ url_for('create_alert', report_id=report.id) }}">
+        <button class="alert-button" type="submit">⚠ Create Alert</button>
+      </form>
     </section>
   </article>
 </main>

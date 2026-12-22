@@ -1,0 +1,22 @@
+{% extends "citizen_base.html" %}
+{% block title %}Settings | Citizen Crime Reporter{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}"><span class="shield-icon">◆</span><span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span></a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+  <section class="page-panel settings-panel">
+    <p class="section-kicker">ACCOUNT PREFERENCES</p><h1>Settings</h1>
+    <p>Signed in as <strong>{{ user.username }}</strong></p>
+    <form method="post" action="{{ url_for('settings_submit') }}">
+      <label class="check-row"><input type="checkbox" name="alert_email" {% if preferences.alert_email %}checked{% endif %}> Email alerts</label>
+      <label class="check-row"><input type="checkbox" name="alert_sms" {% if preferences.alert_sms %}checked{% endif %}> SMS alerts</label>
+      <label class="check-row"><input type="checkbox" name="weekly_summary" {% if preferences.weekly_summary %}checked{% endif %}> Weekly summary</label>
+      <button class="primary-button" type="submit">Save Preferences</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

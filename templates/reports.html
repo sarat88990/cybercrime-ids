@@ -1,0 +1,20 @@
+{% extends "citizen_base.html" %}
+{% block title %}My Reports | Citizen Crime Reporter{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}"><span class="shield-icon">◆</span><span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span></a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+  <section class="page-panel">
+    <p class="section-kicker">SUBMISSION HISTORY</p><h1>My Reports</h1>
+    {% if reports %}
+      <div class="record-list">{% for report in reports %}<a href="{{ url_for('report_detail', report_id=report.id) }}"><span class="tag tag-severity">{{ report.severity }}</span><h2>{{ report.title }}</h2><p>{{ report.description }}</p><small>{{ report.created_at }}</small></a>{% endfor %}</div>
+    {% else %}
+      <div class="empty-state"><h2>No reports yet</h2><p><a href="{{ url_for('report') }}">Create your first report</a>.</p></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

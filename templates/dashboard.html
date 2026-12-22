@@ -7,7 +7,7 @@
     <span class="shield-icon"><svg viewBox="0 0 24 24"><path d="M12 2 5 5v5c0 4.7 2.9 8.9 7 10.5 4.1-1.6 7-5.8 7-10.5V5l-7-3Zm0 3.1 4 1.7v3.2c0 3.2-1.8 6-4 7.3-2.2-1.3-4-4.1-4-7.3V6.8l4-1.7Z"/><path d="m8.8 11.7 2.1 2.1 4.5-4.5 1.3 1.3-5.8 5.8-3.4-3.4 1.3-1.3Z"/></svg></span>
     <span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span>
   </a>
-  <a class="logout-button" href="{{ url_for('index') }}">↪ Logout</a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
 </header>
 
 <main class="dashboard-shell">
@@ -15,11 +15,11 @@
     <h2>Quick Actions</h2>
     <div class="action-grid">
       <a class="action-card action-red" href="{{ url_for('report') }}"><span>＋</span><strong>New Report</strong><small>Report a crime incident</small></a>
-      <a class="action-card action-green" href="{{ url_for('report') }}"><span>▣</span><strong>New Tip</strong><small>Share an anonymous tip</small></a>
-      <a class="action-card action-blue" href="{{ url_for('report_detail') }}"><span>▤</span><strong>My Reports</strong><small>View report history</small></a>
-      <a class="action-card action-orange" href="{{ url_for('report_detail') }}"><span>⚠</span><strong>Alerts</strong><small>View safety alerts</small></a>
-      <a class="action-card action-purple" href="{{ url_for('report_detail') }}"><span>▥</span><strong>Analytics</strong><small>View crime statistics</small></a>
-      <a class="action-card action-slate" href="{{ url_for('dashboard') }}"><span>⚙</span><strong>Settings</strong><small>Manage preferences</small></a>
+      <a class="action-card action-green" href="{{ url_for('tip') }}"><span>▣</span><strong>New Tip</strong><small>Share an anonymous tip</small></a>
+      <a class="action-card action-blue" href="{{ url_for('reports') }}"><span>▤</span><strong>My Reports</strong><small>View report history</small></a>
+      <a class="action-card action-orange" href="{{ url_for('alerts') }}"><span>⚠</span><strong>Alerts</strong><small>View safety alerts</small></a>
+      <a class="action-card action-purple" href="{{ url_for('analytics') }}"><span>▥</span><strong>Analytics</strong><small>View crime statistics</small></a>
+      <a class="action-card action-slate" href="{{ url_for('settings') }}"><span>⚙</span><strong>Settings</strong><small>Manage preferences</small></a>
     </div>
   </section>
 

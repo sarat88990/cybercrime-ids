@@ -1,0 +1,26 @@
+{% extends "citizen_base.html" %}
+{% block title %}Analytics | Citizen Crime Reporter{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block content %}
+<header class="app-header">
+  <a class="citizen-brand" href="{{ url_for('dashboard') }}"><span class="shield-icon">◆</span><span><strong>Citizen Crime Reporter</strong><small>Community Safety Platform</small></span></a>
+  <a class="logout-button" href="{{ url_for('logout') }}">↪ Logout</a>
+</header>
+<main class="dashboard-shell">
+  <a class="back-link" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+  <section class="page-panel">
+    <p class="section-kicker">COMMUNITY OVERVIEW</p><h1>Analytics</h1>
+    <div class="stat-grid">
+      <article><strong>{{ report_count }}</strong><span>Reports</span></article>
+      <article><strong>{{ tip_count }}</strong><span>Tips</span></article>
+      <article><strong>{{ alert_count }}</strong><span>Alerts</span></article>
+    </div>
+    <h2>Reports by category</h2>
+    {% if categories %}
+      <div class="category-list">{% for row in categories %}<div><span>{{ row.category }}</span><strong>{{ row.count }}</strong></div>{% endfor %}</div>
+    {% else %}
+      <p>No report data yet.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
